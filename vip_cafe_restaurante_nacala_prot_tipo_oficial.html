@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Cafe Restaurante | Nacala - N12</title>
+  <!-- Tailwind CSS via CDN para estilização rápida e responsiva -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            vip: {
+              red: '#D9232E',
+              redHover: '#B91C26',
+              dark: '#12100E',
+              card: '#1C1917',
+              surface: '#26221F',
+              border: '#332D29',
+              cream: '#FAF7F2',
+              gold: '#D4A359'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Esconder barra de scroll mantendo funcionalidade nas abas horizontais */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animação suave para modais e notificações */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-vip-dark text-vip-cream font-sans antialiased pb-24 selection:bg-vip-red selection:text-white">
+
+  <!-- Banner Superior Discreto de Demonstração -->
+  <div class="bg-vip-surface border-b border-vip-border px-3 py-2 text-center text-xs sm:text-sm text-stone-300">
+    <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5 animate-pulse"></span>
+    <strong>Protótipo de Demonstração</strong> • Preços de referência sujeitos a confirmação pelo gerente.
+  </div>
+
+  <!-- Cabeçalho / Navegação Fixa -->
+  <header class="sticky top-0 z-30 bg-vip-dark/95 backdrop-blur-md border-b border-vip-border">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Logótipo Vetorial Fiel ao VIP Cafe Restaurante -->
+      <a href="#topo" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-11 h-11 rounded-xl bg-white flex flex-col items-center justify-center p-1 shadow-md border border-stone-200 shrink-0">
+          <!-- Ícone estilizado de hambúrguer + VIP -->
+          <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+            <!-- Pão superior -->
+            <path d="M22 32 C22 16, 78 16, 78 32 Z" fill="#18181B"/>
+            <!-- Sementes de sésamo -->
+            <circle cx="40" cy="24" r="1.8" fill="#FFFFFF"/>
+            <circle cx="50" cy="21" r="1.8" fill="#FFFFFF"/>
+            <circle cx="60" cy="24" r="1.8" fill="#FFFFFF"/>
+            <circle cx="45" cy="28" r="1.5" fill="#FFFFFF"/>
+            <circle cx="55" cy="28" r="1.5" fill="#FFFFFF"/>
+            <!-- Texto VIP -->
+            <text x="50" y="57" text-anchor="middle" fill="#D9232E" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="30" letter-spacing="-1">VIP</text>
+            <!-- Texto Cafe -->
+            <text x="53" y="73" text-anchor="middle" fill="#18181B" font-family="Playfair Display, serif" font-weight="700" font-style="italic" font-size="18">Cafe</text>
+            <!-- Pão inferior -->
+            <path d="M24 78 L76 78 C76 86, 24 86, 24 78 Z" fill="#18181B"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-lg tracking-tight text-white">VIP <span class="text-vip-red">CAFE</span></span>
+          </div>
+          <p class="text-[11px] uppercase tracking-widest text-stone-400 font-semibold -mt-0.5">Restaurante • Nacala</p>
+        </div>
+      </a>
+
+      <!-- Ações Rápidas Header -->
+      <div class="flex items-center gap-2">
+        <a href="#reservas" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-vip-surface hover:bg-stone-800 border border-vip-border text-xs font-semibold text-stone-200 transition">
+          📅 Reservar
+        </a>
+        <a href="https://wa.me/258841411115?text=Ol%C3%A1%20VIP%20CAFE%20Nacala!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition">
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section Compacta -->
+  <section id="topo" class="relative overflow-hidden border-b border-vip-border bg-gradient-to-b from-[#1E1815] to-vip-dark">
+    <div class="max-w-5xl mx-auto px-4 py-8 sm:py-12">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vip-red/15 border border-vip-red/30 text-vip-red text-xs font-bold mb-3">
+            <span>★ 4,3 no Google</span>
+            <span>•</span>
+            <span>Aberto Hoje: 07:00 – 22:00</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            Sabor, café e boas refeições na <span class="text-vip-red">Estrada N12</span>.
+          </h1>
+          <p class="text-stone-300 text-sm sm:text-base mt-2.5 leading-relaxed">
+            Do pequeno-almoço com café Delta e pastéis de nata a pizzas artesanais, grelhados, pratos árabes e waffles. Faça o seu pedido de take-away ou reserve mesa sem espera.
+          </p>
+
+          <!-- Botões de Ação Principais -->
+          <div class="flex flex-wrap items-center gap-2.5 mt-5">
+            <a href="#menu" class="px-5 py-3 rounded-xl bg-vip-red hover:bg-vip-redHover text-white font-bold text-sm shadow-lg shadow-vip-red/20 transition">
+              Explorar Menu
+            </a>
+            <a href="#reservas" class="px-4 py-3 rounded-xl bg-vip-card hover:bg-vip-surface border border-vip-border text-white font-semibold text-sm transition">
+              Reservar Mesa
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=VIP+CAFE+Nacala+N12" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-vip-card hover:bg-vip-surface border border-vip-border text-stone-300 hover:text-white font-medium text-sm transition inline-flex items-center gap-1.5">
+              📍 Mapa N12
+            </a>
+          </div>
+        </div>
+
+        <!-- Cartão de Informações Rápidas -->
+        <div class="bg-vip-card border border-vip-border rounded-2xl p-4 sm:p-5 md:w-80 shrink-0 shadow-xl">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-vip-gold mb-3">Informações Rápidas</h2>
+          <ul class="space-y-2.5 text-sm text-stone-300">
+            <li class="flex items-start gap-2.5">
+              <span class="text-vip-red font-bold">📍</span>
+              <span><strong>Localização:</strong> Estrada N12, Nacala (Prov. de Nampula)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-vip-red font-bold">🕒</span>
+              <span><strong>Horário:</strong> Seg. a Dom., 07:00 às 22:00</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-vip-red font-bold">📞</span>
+              <span><strong>Telefone / WhatsApp:</strong> +258 84 141 1115</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-vip-red font-bold">🍽️</span>
+              <span>Esplanada exterior, Take-away e Estacionamento</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secção Principal: Menu Digital Interativo -->
+  <main id="menu" class="max-w-5xl mx-auto px-4 pt-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Menu Digital</h2>
+        <p class="text-xs sm:text-sm text-stone-400 mt-0.5">Toque em <strong>+ Adicionar</strong> para montar o seu pedido e enviar pelo WhatsApp.</p>
+      </div>
+
+      <!-- Barra de Pesquisa Rápida -->
+      <div class="relative w-full sm:w-64">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Pesquisar prato (ex: frango, pizza)..."
+          class="w-full bg-vip-card border border-vip-border focus:border-vip-red rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-stone-500 focus:outline-none transition"
+        />
+        <span class="absolute left-3 top-2.5 text-stone-500 text-sm">🔍</span>
+      </div>
+    </div>
+
+    <!-- Abas de Categorias (Scroll horizontal fluido em telemóveis) -->
+    <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-5 border-b border-vip-border">
+      <!-- Preenchido via JS -->
+    </div>
+
+    <!-- Grelha de Pratos -->
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Preenchido via JS -->
+    </div>
+
+    <!-- Estado Vazio na Pesquisa -->
+    <div id="emptySearch" class="hidden text-center py-12 bg-vip-card rounded-2xl border border-vip-border">
+      <p class="text-stone-300 font-semibold">Nenhum prato encontrado com esse nome.</p>
+      <button type="button" id="resetFiltersBtn" class="mt-3 px-4 py-2 rounded-xl bg-vip-red text-white text-xs font-bold">
+        Limpar pesquisa
+      </button>
+    </div>
+
+    <!-- Secção: Reserva de Mesa Rápida -->
+    <section id="reservas" class="mt-14 pt-8 border-t border-vip-border">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+        <div class="lg:col-span-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-vip-red">Sem Espera</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Reserve a sua Mesa</h2>
+          <p class="text-sm text-stone-400 mt-2 leading-relaxed">
+            Vai almoçar em família, reunir colegas de trabalho ou tomar um café ao fim da tarde na N12? Envie os detalhes e a equipa confirma pelo WhatsApp.
+          </p>
+          <div class="mt-4 p-3.5 rounded-xl bg-vip-card border border-vip-border text-xs text-stone-300 space-y-1">
+            <p>💡 <strong>Dica:</strong> Aos domingos à noite o movimento é maior — recomendamos reservar com antecedência.</p>
+          </div>
+        </div>
+
+        <form id="reservationForm" class="lg:col-span-3 bg-vip-card border border-vip-border rounded-2xl p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="resName" class="block text-xs font-semibold text-stone-300 mb-1">Seu Nome *</label>
+              <input type="text" id="resName" required placeholder="Ex: Carlos Mondlane" class="w-full bg-vip-dark border border-vip-border focus:border-vip-red rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+            </div>
+            <div>
+              <label for="resGuests" class="block text-xs font-semibold text-stone-300 mb-1">Nº de Pessoas *</label>
+              <select id="resGuests" class="w-full bg-vip-dark border border-vip-border focus:border-vip-red rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                <option value="1 pessoa">1 pessoa</option>
+                <option value="2 pessoas" selected>2 pessoas</option>
+                <option value="3 pessoas">3 pessoas</option>
+                <option value="4 pessoas">4 pessoas</option>
+                <option value="5 a 6 pessoas">5 a 6 pessoas</option>
+                <option value="Grupo (7+ pessoas)">Grupo (7+ pessoas)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label for="resDate" class="block text-xs font-semibold text-stone-300 mb-1">Data *</label>
+              <input type="date" id="resDate" required class="w-full bg-vip-dark border border-vip-border focus:border-vip-red rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+            </div>
+            <div>
+              <label for="resTime" class="block text-xs font-semibold text-stone-300 mb-1">Hora (07:00–22:00) *</label>
+              <input type="time" id="resTime" min="07:00" max="22:00" value="13:00" required class="w-full bg-vip-dark border border-vip-border focus:border-vip-red rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+            </div>
+            <div>
+              <label for="resZone" class="block text-xs font-semibold text-stone-300 mb-1">Ambiente</label>
+              <select id="resZone" class="w-full bg-vip-dark border border-vip-border focus:border-vip-red rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                <option value="Esplanada / Exterior">Esplanada / Exterior</option>
+                <option value="Interior (Salão)">Interior (Salão)</option>
+                <option value="Sem preferência">Sem preferência</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-md">
+            Confirmar Reserva via WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Secção: Avaliações & Críticas -->
+    <section id="avaliacoes" class="mt-14 pt-8 border-t border-vip-border">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Formulário de Avaliação -->
+        <div class="bg-vip-card border border-vip-border rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">Deixe a sua Avaliação</h2>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-bold">4,3 ★ Google</span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-400">
+            A sua opinião ajuda o VIP CAFE Nacala a melhorar todos os dias.
+          </p>
+
+          <!-- Estrelas Interativas -->
+          <div class="flex items-center gap-1.5 my-3" id="starContainer" role="radiogroup" aria-label="Classificação de 1 a 5 estrelas">
+            <button type="button" class="star-btn text-3xl text-stone-600 hover:scale-110 transition p-1" data-value="1" aria-label="1 estrela">★</button>
+            <button type="button" class="star-btn text-3xl text-stone-600 hover:scale-110 transition p-1" data-value="2" aria-label="2 estrelas">★</button>
+            <button type="button" class="star-btn text-3xl text-stone-600 hover:scale-110 transition p-1" data-value="3" aria-label="3 estrelas">★</button>
+            <button type="button" class="star-btn text-3xl text-stone-600 hover:scale-110 transition p-1" data-value="4" aria-label="4 estrelas">★</button>
+            <button type="button" class="star-btn text-3xl text-stone-600 hover:scale-110 transition p-1" data-value="5" aria-label="5 estrelas">★</button>
+          </div>
+          <p id="ratingLabel" class="text-xs text-vip-gold font-medium mb-3">Selecione de 1 a 5 estrelas</p>
+
+          <div class="space-y-3">
+            <input type="text" id="reviewName" placeholder="O seu nome (opcional)" class="w-full bg-vip-dark border border-vip-border focus:border-vip-red rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+            <textarea id="reviewComment" rows="3" placeholder="Escreva aqui a sua crítica ou elogio..." class="w-full bg-vip-dark border border-vip-border focus:border-vip-red rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none"></textarea>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <button type="button" id="btnPublishDemo" class="py-2.5 px-3 rounded-xl bg-vip-surface hover:bg-stone-700 border border-vip-border text-white font-semibold text-xs sm:text-sm transition">
+                Publicar na página (Demo)
+              </button>
+              <button type="button" id="btnSendReviewWa" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition">
+                Enviar crítica ao Gerente via WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de Avaliações Recentes -->
+        <div class="bg-vip-card border border-vip-border rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-white">Experiências de Clientes</h3>
+            <span class="text-xs text-stone-400">Média: <strong class="text-white">4,3 / 5,0</strong> (61 avaliações)</span>
+          </div>
+
+          <div id="reviewsList" class="space-y-3 overflow-y-auto max-h-80 pr-1">
+            <div class="p-3.5 rounded-xl bg-vip-dark border border-vip-border">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <strong class="text-white">Cliente Local • Nacala</strong>
+                <span class="text-amber-400">★★★★★</span>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-300">Café expresso Delta excelente acompanhado de pastel de nata quentinho. Ótimo ponto de paragem na N12.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-vip-dark border border-vip-border">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <strong class="text-white">Visitante</strong>
+                <span class="text-amber-400">★★★★☆</span>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-300">Frango grelhado bem servido e ambiente agradável na esplanada. Atendimento simpático.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="max-w-5xl mx-auto px-4 mt-14 pt-6 border-t border-vip-border text-center text-xs text-stone-500 space-y-1">
+    <p class="text-stone-300 font-semibold">VIP Cafe Restaurante • Estrada N12, Nacala, Moçambique</p>
+    <p>Protótipo web interativo criado para demonstração comercial.</p>
+  </footer>
+
+  <!-- Barra Flutuante Inferior do Carrinho -->
+  <div id="floatingCartBar" class="fixed bottom-0 inset-x-0 z-40 bg-vip-card/95 backdrop-blur-md border-t border-vip-border px-4 py-3 shadow-2xl transform translate-y-full transition-transform duration-300">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-vip-red text-white font-extrabold flex items-center justify-center text-sm" id="cartCountBadge">0</div>
+        <div>
+          <p class="text-xs text-stone-400">Total estimado do pedido</p>
+          <p class="text-base sm:text-lg font-extrabold text-white" id="cartTotalLabel">0 MT</p>
+        </div>
+      </div>
+      <button type="button" id="openCartModalBtn" class="px-5 py-3 rounded-xl bg-vip-red hover:bg-vip-redHover text-white font-bold text-sm shadow-lg transition">
+        Ver Pedido →
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Personalizar Prato (Frangos ou Waffles/Crepes/Panquecas) -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-vip-card border border-vip-border w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="p-4 border-b border-vip-border flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-vip-red font-bold" id="custCategory">Personalizar</span>
+          <h3 class="text-lg font-extrabold text-white" id="custTitle">Nome do Prato</h3>
+        </div>
+        <button type="button" id="closeCustomizeModal" class="w-9 h-9 rounded-xl bg-vip-surface text-stone-300 hover:text-white flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-5 flex-1" id="custBody">
+        <!-- Conteúdo dinâmico inserido via JS -->
+      </div>
+
+      <div class="p-4 border-t border-vip-border bg-vip-dark flex items-center justify-between gap-3">
+        <div>
+          <span class="text-xs text-stone-400 block">Valor do item</span>
+          <strong class="text-lg font-extrabold text-white" id="custDynamicPrice">0 MT</strong>
+        </div>
+        <button type="button" id="confirmCustomizeBtn" class="px-6 py-3 rounded-xl bg-vip-red hover:bg-vip-redHover text-white font-bold text-sm transition">
+          + Adicionar ao Pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Resumo do Carrinho e Envio para WhatsApp -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-vip-card border border-vip-border w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="p-4 border-b border-vip-border flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">O Seu Pedido</h3>
+        <button type="button" id="closeCartModal" class="w-9 h-9 rounded-xl bg-vip-surface text-stone-300 hover:text-white flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-4 flex-1">
+        <!-- Lista de itens -->
+        <div id="cartItemsList" class="space-y-2.5">
+          <!-- Itens renderizados via JS -->
+        </div>
+
+        <!-- Tipo de Serviço -->
+        <div class="pt-2 border-t border-vip-border">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Como deseja receber?</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="orderType" value="Take-Away / Levantar no Restaurante" checked class="peer sr-only" />
+              <div class="p-3 rounded-xl border border-vip-border bg-vip-dark peer-checked:border-vip-red peer-checked:bg-vip-red/10 text-center text-xs font-bold text-white transition">
+                🛍️ Take-Away / Levantar
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="orderType" value="Consumo no Local (Mesa)" class="peer sr-only" />
+              <div class="p-3 rounded-xl border border-vip-border bg-vip-dark peer-checked:border-vip-red peer-checked:bg-vip-red/10 text-center text-xs font-bold text-white transition">
+                🍽️ Consumo no Local
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Dados do Cliente -->
+        <div class="space-y-2.5">
+          <div>
+            <label for="orderClientName" class="block text-xs font-semibold text-stone-300 mb-1">Seu Nome *</label>
+            <input type="text" id="orderClientName" placeholder="Ex: Ana Maria" class="w-full bg-vip-dark border border-vip-border focus:border-vip-red rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+          </div>
+          <div>
+            <label for="orderNotes" class="block text-xs font-semibold text-stone-300 mb-1">Observações (opcional)</label>
+            <input type="text" id="orderNotes" placeholder="Ex: Sem cebola, hora que vai levantar..." class="w-full bg-vip-dark border border-vip-border focus:border-vip-red rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-vip-border bg-vip-dark space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-stone-300">Total Estimado:</span>
+          <strong class="text-xl font-extrabold text-white" id="modalTotalLabel">0 MT</strong>
+        </div>
+        <button type="button" id="sendOrderWhatsappBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <span>Enviar Pedido via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Caixa de Mensagem Não-Intrusiva (Substitui alert()) -->
+  <div id="toastContainer" class="fixed top-16 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // DADOS DO MENU REAL DO VIP CAFE RESTAURANTE (NACALA)
+    // =========================================================================
+    const WHATSAPP_NUMBER = "258841411115";
+
+    const MENU_ITEMS = [
+      // ENTRADAS
+      { id: "ent-1", category: "Entradas", name: "Salgados Diversos", desc: "Chamuças, rissóis ou spring rolls crocantes.", price: 40 },
+      { id: "ent-2", category: "Entradas", name: "Pão de Alho", desc: "Pão torrado com manteiga de alho e ervas.", price: 70 },
+      { id: "ent-3", category: "Entradas", name: "Pão de Alho com Queijo", desc: "Pão de alho gratinado com queijo derretido.", price: 100 },
+      { id: "ent-4", category: "Entradas", name: "Sopa do Dia", desc: "Sopa fresca preparada diariamente.", price: 150 },
+      { id: "ent-5", category: "Entradas", name: "Moelas em Ninhos de Pão", desc: "Moelas estufadas servidas em pão crocante.", price: 200 },
+      { id: "ent-6", category: "Entradas", name: "Picadinho de Carne com Picles", desc: "Carne tenra salteada com molho e picles.", price: 220 },
+      { id: "ent-7", category: "Entradas", name: "Casquinhas de Caranguejo", desc: "Recheio cremoso de caranguejo gratinado.", price: 300 },
+      { id: "ent-8", category: "Entradas", name: "Camarão Alinho", desc: "Camarão salteado em manteiga de alho.", price: 300 },
+      { id: "ent-9", category: "Entradas", name: "Prato do Dia", desc: "Sugestão especial do chef para hoje.", price: 300 },
+
+      // FRANGOS (Com opção de acompanhamento e piri-piri)
+      { id: "fra-1", category: "Frangos", name: "1/4 Frango", desc: "Servido com batata, salada ou arroz. Piri-piri opcional.", price: 350, customType: "chicken" },
+      { id: "fra-2", category: "Frangos", name: "1/2 Frango Grelhado / Frito", desc: "Escolha grelhado ou frito, com acompanhamento e piri-piri.", price: 450, customType: "chicken", hasPrepStyle: true },
+      { id: "fra-3", category: "Frangos", name: "Peito de Frango Panado com Molho de Queijo", desc: "Panado crocante coberto com molho cremoso de queijo.", price: 550, customType: "chicken" },
+      { id: "fra-4", category: "Frangos", name: "Peito de Frango Gratinado", desc: "Peito de frango suculento gratinado no forno.", price: 600, customType: "chicken" },
+      { id: "fra-5", category: "Frangos", name: "Frango Inteiro", desc: "Ideal para partilhar. Inclui acompanhamento à escolha.", price: 750, customType: "chicken" },
+
+      // MASSAS
+      { id: "mas-1", category: "Massas", name: "Massa Vegetariana", desc: "Massa com vegetais frescos, molho napolitano e parmesão.", price: 400 },
+      { id: "mas-2", category: "Massas", name: "Massa Arrabiata", desc: "Molho napolitano picante com malagueta e parmesão.", price: 400 },
+      { id: "mas-3", category: "Massas", name: "Massa Chinesa", desc: "Salteada com legumes, frango, carne, camarão e molho de soja.", price: 500 },
+      { id: "mas-4", category: "Massas", name: "Esparguete à Bolonhesa", desc: "Molho clássico de carne moída, napolitano e parmesão.", price: 500 },
+
+      // PIZZAS
+      { id: "piz-1", category: "Pizzas", name: "Pizza Vegetariana", desc: "Molho de tomate, cebola, cogumelos, pimento, milho, tomate, azeitona, alho e mozarela.", price: 500 },
+      { id: "piz-2", category: "Pizzas", name: "Pizza Havaiana", desc: "Molho de tomate, ananás, fiambre, mozarela e orégãos.", price: 600 },
+      { id: "piz-3", category: "Pizzas", name: "Pizza de Atum", desc: "Molho de tomate, cebola, atum, azeitonas, mozarela e orégãos.", price: 600 },
+      { id: "piz-4", category: "Pizzas", name: "Pizza 4 Estações", desc: "Carne moída, frango, fiambre, salame, cebola, pimentos, tomate, azeitona e mozarela.", price: 600 },
+
+      // MENU ÁRABE
+      { id: "ara-1", category: "Menu Árabe", name: "Tawook / Chicken Kabab (Sandes)", desc: "Espetada de frango marinado em pão árabe com molho.", price: 300 },
+      { id: "ara-2", category: "Menu Árabe", name: "Manaiche de Queijo", desc: "Pão árabe fino assado com queijo derretido.", price: 300 },
+      { id: "ara-3", category: "Menu Árabe", name: "Manaiche de Tomate e Cebola", desc: "Pão árabe fino com tomate fresco e cebola fatiada.", price: 300 },
+      { id: "ara-4", category: "Menu Árabe", name: "Manakeesh de Zaatar", desc: "Pão árabe tradicional com mistura de ervas zaatar e azeite.", price: 300 },
+      { id: "ara-5", category: "Menu Árabe", name: "Falafel (Sandes)", desc: "Bolinhos crocantes de grão-de-bico com salada e molho tahine.", price: 300 },
+
+      // WAFFLES, CREPES & PANQUECAS
+      { id: "waf-1", category: "Waffles, Crepes & Panquecas", name: "Waffle Artesanal", desc: "Base 200 MT • Inclui 1 molho grátis + toppings extras opcionais.", price: 200, customType: "sweet" },
+      { id: "waf-2", category: "Waffles, Crepes & Panquecas", name: "Crepe Doce", desc: "Base 200 MT • Inclui 1 molho grátis + toppings extras opcionais.", price: 200, customType: "sweet" },
+      { id: "waf-3", category: "Waffles, Crepes & Panquecas", name: "Panquecas (Stack)", desc: "Base 200 MT • Inclui 1 molho grátis + toppings extras opcionais.", price: 200, customType: "sweet" },
+
+      // CAFETARIA & DOCES
+      { id: "caf-1", category: "Cafetaria & Doces", name: "Café Expresso Delta", desc: "Café expresso cremoso tirado na hora.", price: null },
+      { id: "caf-2", category: "Cafetaria & Doces", name: "Pastel de Nata com Calda de Chocolate", desc: "Pastel de nata folhado com fios de chocolate.", price: null }
+    ];
+
+    const SWEET_SAUCES = ["Chocolate", "Choc. Branco", "Maple Syrup", "Morango", "Nutella"];
+
+    const SWEET_TOPPINGS = [
+      { name: "Banana", price: 15 },
+      { name: "Ananás", price: 30 },
+      { name: "Manga", price: 30 },
+      { name: "Choco. Chips", price: 30 },
+      { name: "Extra Molho", price: 50 },
+      { name: "Gomas", price: 50 },
+      { name: "Brownie Bites", price: 60 },
+      { name: "M&M", price: 60 },
+      { name: "Marshmallow", price: 60 },
+      { name: "Ameixa", price: 70 },
+      { name: "Castanha Torrada", price: 70 },
+      { name: "Chantilly", price: 70 },
+      { name: "Oreo", price: 70 },
+      { name: "Ferrero", price: 80 },
+      { name: "KitKat", price: 80 },
+      { name: "Kiwi", price: 80 },
+      { name: "Manteiga Amendoim", price: 80 },
+      { name: "Mirtilo", price: 80 },
+      { name: "Morango", price: 80 },
+      { name: "Sorvete (1 bola)", price: 80 },
+      { name: "Bueno", price: 90 }
+    ];
+
+    const CATEGORIES = [
+      "Todos",
+      "Entradas",
+      "Frangos",
+      "Massas",
+      "Pizzas",
+      "Menu Árabe",
+      "Waffles, Crepes & Panquecas",
+      "Cafetaria & Doces"
+    ];
+
+    // =========================================================================
+    // ESTADO DA APLICAÇÃO
+    // =========================================================================
+    let activeCategory = "Todos";
+    let searchQuery = "";
+    let cart = []; // { uid, name, details, unitPrice, qty }
+    let currentCustomItem = null;
+    let selectedRating = 0;
+
+    // =========================================================================
+    // UTILITÁRIOS
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const bgClass = type === "error" ? "bg-red-600 border-red-400" : "bg-vip-surface border-vip-border";
+      toast.className = `${bgClass} border text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl pointer-events-auto animate-fade-in`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.25s ease";
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function formatPrice(price) {
+      return price === null ? "Sob consulta" : `${price} MT`;
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DE ABAS E MENU
+    // =========================================================================
+    function renderTabs() {
+      const tabsEl = document.getElementById("categoryTabs");
+      tabsEl.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            data-cat="${escapeHTML(cat)}"
+            class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+              isActive
+                ? "bg-vip-red text-white shadow-md shadow-vip-red/20"
+                : "bg-vip-card text-stone-300 hover:bg-vip-surface border border-vip-border"
+            }"
+          >
+            ${escapeHTML(cat)}
+          </button>
+        `;
+      }).join("");
+
+      tabsEl.querySelectorAll(".cat-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const emptyBox = document.getElementById("emptySearch");
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = activeCategory === "Todos" || item.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchSearch = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(item => {
+        const badgeText = item.customType === "chicken"
+          ? "Escolher acompanhamento"
+          : item.customType === "sweet"
+          ? "Escolher molho & toppings"
+          : item.category;
+
+        return `
+          <article class="bg-vip-card border border-vip-border hover:border-stone-600 rounded-2xl p-4 flex flex-col justify-between transition shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-vip-surface text-stone-300">
+                  ${escapeHTML(badgeText)}
+                </span>
+                <span class="text-sm font-extrabold ${item.price === null ? "text-amber-400" : "text-vip-gold"}">
+                  ${formatPrice(item.price)}
+                </span>
+              </div>
+              <h3 class="text-base font-bold text-white leading-snug">${escapeHTML(item.name)}</h3>
+              <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">${escapeHTML(item.desc)}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-vip-border/70 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-stone-500">${item.price === null ? "Confirmar no balcão/WA" : "Preço ref."}</span>
+              <button
+                type="button"
+                data-id="${item.id}"
+                class="add-item-btn px-4 py-2 rounded-xl bg-vip-red hover:bg-vip-redHover active:scale-95 text-white font-bold text-xs transition"
+              >
+                + Adicionar
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".add-item-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = MENU_ITEMS.find(i => i.id === btn.dataset.id);
+          if (!item) return;
+          if (item.customType) {
+            openCustomizeModal(item);
+          } else {
+            addToCart({
+              uid: item.id,
+              name: item.name,
+              details: "",
+              unitPrice: item.price
+            });
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // MODAL DE PERSONALIZAÇÃO (FRANGOS E WAFFLES/CREPES/PANQUECAS)
+    // =========================================================================
+    function openCustomizeModal(item) {
+      currentCustomItem = item;
+      const modal = document.getElementById("customizeModal");
+      const title = document.getElementById("custTitle");
+      const cat = document.getElementById("custCategory");
+      const body = document.getElementById("custBody");
+
+      title.textContent = item.name;
+      cat.textContent = item.category;
+
+      if (item.customType === "chicken") {
+        body.innerHTML = `
+          ${item.hasPrepStyle ? `
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-2">Preparação</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="chickPrep" value="Grelhado" checked class="peer sr-only" />
+                  <div class="p-2.5 rounded-xl border border-vip-border bg-vip-dark peer-checked:border-vip-red peer-checked:bg-vip-red/15 text-center text-xs font-bold text-white">🔥 Grelhado</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="chickPrep" value="Frito" class="peer sr-only" />
+                  <div class="p-2.5 rounded-xl border border-vip-border bg-vip-dark peer-checked:border-vip-red peer-checked:bg-vip-red/15 text-center text-xs font-bold text-white">🍗 Frito</div>
+                </label>
+              </div>
+            </div>
+          ` : ""}
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-2">Escolha o Acompanhamento (Incluído)</label>
+            <div class="grid grid-cols-3 gap-2">
+              ${["Batata Frita", "Salada", "Arroz"].map((side, idx) => `
+                <label class="cursor-pointer">
+                  <input type="radio" name="chickSide" value="${side}" ${idx === 0 ? "checked" : ""} class="peer sr-only" />
+                  <div class="p-2.5 rounded-xl border border-vip-border bg-vip-dark peer-checked:border-vip-red peer-checked:bg-vip-red/15 text-center text-xs font-bold text-white">${side}</div>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-2">Molho Piri-Piri</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="chickPiri" value="Com Piri-Piri" checked class="peer sr-only" />
+                <div class="p-2.5 rounded-xl border border-vip-border bg-vip-dark peer-checked:border-vip-red peer-checked:bg-vip-red/15 text-center text-xs font-bold text-white">🌶️ Com Piri-Piri</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="chickPiri" value="Sem Piri-Piri" class="peer sr-only" />
+                <div class="p-2.5 rounded-xl border border-vip-border bg-vip-dark peer-checked:border-vip-red peer-checked:bg-vip-red/15 text-center text-xs font-bold text-white">Sem Piri-Piri</div>
+              </label>
+            </div>
+          </div>
+        `;
+      } else if (item.customType === "sweet") {
+        body.innerHTML = `
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-vip-gold mb-2">1. Escolha o seu Molho (Incluído nos 200 MT)</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              ${SWEET_SAUCES.map((sauce, idx) => `
+                <label class="cursor-pointer">
+                  <input type="radio" name="sweetSauce" value="${sauce}" ${idx === 0 ? "checked" : ""} class="peer sr-only" />
+                  <div class="p-2.5 rounded-xl border border-vip-border bg-vip-dark peer-checked:border-vip-red peer-checked:bg-vip-red/15 text-center text-xs font-bold text-white">${sauce}</div>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-2">2. Adicione Toppings Extras (Opcional)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+              ${SWEET_TOPPINGS.map((top, idx) => `
+                <label class="flex items-center justify-between p-2.5 rounded-xl border border-vip-border bg-vip-dark hover:border-stone-600 cursor-pointer text-xs">
+                  <span class="flex items-center gap-2 text-stone-200 font-medium">
+                    <input type="checkbox" class="sweet-topping-cb accent-vip-red w-4 h-4 rounded" data-name="${top.name}" data-price="${top.price}" />
+                    ${top.name}
+                  </span>
+                  <span class="font-bold text-vip-gold">+${top.price} MT</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        body.querySelectorAll(".sweet-topping-cb").forEach(cb => {
+          cb.addEventListener("change", updateCustomizePrice);
+        });
+      }
+
+      updateCustomizePrice();
+      modal.classList.remove("hidden");
+    }
+
+    function updateCustomizePrice() {
+      if (!currentCustomItem) return;
+      let total = currentCustomItem.price || 0;
+      if (currentCustomItem.customType === "sweet") {
+        document.querySelectorAll(".sweet-topping-cb:checked").forEach(cb => {
+          total += Number(cb.dataset.price);
+        });
+      }
+      document.getElementById("custDynamicPrice").textContent = `${total} MT`;
+    }
+
+    document.getElementById("confirmCustomizeBtn").addEventListener("click", () => {
+      if (!currentCustomItem) return;
+
+      if (currentCustomItem.customType === "chicken") {
+        const prep = document.querySelector('input[name="chickPrep"]:checked')?.value;
+        const side = document.querySelector('input[name="chickSide"]:checked')?.value || "Batata Frita";
+        const piri = document.querySelector('input[name="chickPiri"]:checked')?.value || "Com Piri-Piri";
+        const parts = [prep, `Acomp: ${side}`, piri].filter(Boolean);
+        const details = parts.join(" • ");
+
+        addToCart({
+          uid: `${currentCustomItem.id}-${details}`,
+          name: currentCustomItem.name,
+          details,
+          unitPrice: currentCustomItem.price
+        });
+      } else if (currentCustomItem.customType === "sweet") {
+        const sauce = document.querySelector('input[name="sweetSauce"]:checked')?.value || "Chocolate";
+        const selectedTops = Array.from(document.querySelectorAll(".sweet-topping-cb:checked")).map(cb => ({
+          name: cb.dataset.name,
+          price: Number(cb.dataset.price)
+        }));
+        const extrasCost = selectedTops.reduce((sum, t) => sum + t.price, 0);
+        const topNames = selectedTops.length > 0 ? `Toppings: ${selectedTops.map(t => t.name).join(", ")}` : "Sem toppings extras";
+        const details = `Molho: ${sauce} • ${topNames}`;
+
+        addToCart({
+          uid: `${currentCustomItem.id}-${details}`,
+          name: currentCustomItem.name,
+          details,
+          unitPrice: currentCustomItem.price + extrasCost
+        });
+      }
+
+      document.getElementById("customizeModal").classList.add("hidden");
+    });
+
+    document.getElementById("closeCustomizeModal").addEventListener("click", () => {
+      document.getElementById("customizeModal").classList.add("hidden");
+    });
+
+    // =========================================================================
+    // GESTÃO DO CARRINHO
+    // =========================================================================
+    function addToCart(entry) {
+      const existing = cart.find(c => c.uid === entry.uid);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...entry, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Adicionado: ${entry.name}`);
+    }
+
+    function changeQty(uid, delta) {
+      const idx = cart.findIndex(c => c.uid === uid);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+      renderCartModalItems();
+    }
+
+    function calculateCartSummary() {
+      let totalQty = 0;
+      let knownSum = 0;
+      let hasConsultItems = false;
+
+      cart.forEach(item => {
+        totalQty += item.qty;
+        if (item.unitPrice === null) {
+          hasConsultItems = true;
+        } else {
+          knownSum += item.unitPrice * item.qty;
+        }
+      });
+
+      let totalText = `${knownSum} MT`;
+      if (hasConsultItems && knownSum > 0) {
+        totalText = `${knownSum} MT + itens sob consulta`;
+      } else if (hasConsultItems && knownSum === 0) {
+        totalText = "Sob consulta";
+      }
+
+      return { totalQty, knownSum, hasConsultItems, totalText };
+    }
+
+    function updateCartUI() {
+      const bar = document.getElementById("floatingCartBar");
+      const badge = document.getElementById("cartCountBadge");
+      const totalLabel = document.getElementById("cartTotalLabel");
+      const { totalQty, totalText } = calculateCartSummary();
+
+      badge.textContent = totalQty;
+      totalLabel.textContent = totalText;
+
+      if (totalQty > 0) {
+        bar.classList.remove("translate-y-full");
+      } else {
+        bar.classList.add("translate-y-full");
+        document.getElementById("cartModal").classList.add("hidden");
+      }
+    }
+
+    function renderCartModalItems() {
+      const list = document.getElementById("cartItemsList");
+      const modalTotal = document.getElementById("modalTotalLabel");
+      const { totalText } = calculateCartSummary();
+      modalTotal.textContent = totalText;
+
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-sm text-stone-400 text-center py-6">O seu pedido está vazio.</p>`;
+        return;
+      }
+
+      list.innerHTML = cart.map(item => `
+        <div class="p-3 rounded-xl bg-vip-dark border border-vip-border flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <h4 class="text-sm font-bold text-white truncate">${escapeHTML(item.name)}</h4>
+            ${item.details ? `<p class="text-[11px] text-stone-400 mt-0.5">${escapeHTML(item.details)}</p>` : ""}
+            <p class="text-xs font-semibold text-vip-gold mt-1">
+              ${item.unitPrice === null ? "Sob consulta" : `${item.unitPrice * item.qty} MT (${item.unitPrice} MT un.)`}
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" class="qty-btn w-8 h-8 rounded-lg bg-vip-surface hover:bg-stone-700 text-white font-bold" data-uid="${escapeHTML(item.uid)}" data-delta="-1">−</button>
+            <span class="w-5 text-center text-sm font-bold text-white">${item.qty}</span>
+            <button type="button" class="qty-btn w-8 h-8 rounded-lg bg-vip-red hover:bg-vip-redHover text-white font-bold" data-uid="${escapeHTML(item.uid)}" data-delta="1">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll(".qty-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          changeQty(btn.dataset.uid, Number(btn.dataset.delta));
+        });
+      });
+    }
+
+    document.getElementById("openCartModalBtn").addEventListener("click", () => {
+      renderCartModalItems();
+      document.getElementById("cartModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeCartModal").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.add("hidden");
+    });
+
+    document.getElementById("sendOrderWhatsappBtn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        showToast("Adicione pelo menos 1 item ao pedido.", "error");
+        return;
+      }
+
+      const clientName = document.getElementById("orderClientName").value.trim() || "Cliente";
+      const orderType = document.querySelector('input[name="orderType"]:checked')?.value || "Take-Away";
+      const notes = document.getElementById("orderNotes").value.trim();
+      const { totalText } = calculateCartSummary();
+
+      const lines = cart.map(item => {
+        const pricePart = item.unitPrice === null ? "Sob consulta" : `${item.unitPrice * item.qty} MT`;
+        const detailPart = item.details ? `\n   _${item.details}_` : "";
+        return `• ${item.qty}x ${item.name} (${pricePart})${detailPart}`;
+      });
+
+      let msg = `*NOVO PEDIDO — VIP CAFE NACALA*\n\n`;
+      msg += `*Cliente:* ${clientName}\n`;
+      msg += `*Modalidade:* ${orderType}\n\n`;
+      msg += `*Itens do Pedido:*\n${lines.join("\n")}\n\n`;
+      msg += `*Total Estimado:* ${totalText}\n`;
+      if (notes) {
+        msg += `*Observações:* ${notes}\n`;
+      }
+      msg += `\n_(Pedido enviado pelo Menu Digital)_`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // =========================================================================
+    // RESERVA DE MESA
+    // =========================================================================
+    document.getElementById("reservationForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("resName").value.trim();
+      const guests = document.getElementById("resGuests").value;
+      const date = document.getElementById("resDate").value;
+      const time = document.getElementById("resTime").value;
+      const zone = document.getElementById("resZone").value;
+
+      if (!name || !date || !time) {
+        showToast("Preencha nome, data e hora para reservar.", "error");
+        return;
+      }
+
+      const msg =
+        `*PEDIDO DE RESERVA DE MESA — VIP CAFE NACALA*\n\n` +
+        `• *Nome:* ${name}\n` +
+        `• *Data:* ${date}\n` +
+        `• *Hora:* ${time}\n` +
+        `• *Pessoas:* ${guests}\n` +
+        `• *Ambiente:* ${zone}\n\n` +
+        `Aguardo confirmação de disponibilidade. Obrigado!`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // =========================================================================
+    // AVALIAÇÕES E ESTRELAS
+    // =========================================================================
+    const ratingLabels = {
+      1: "1 estrela — Precisa melhorar",
+      2: "2 estrelas — Abaixo do esperado",
+      3: "3 estrelas — Razoável",
+      4: "4 estrelas — Muito bom",
+      5: "5 estrelas — Excelente!"
+    };
+
+    const starBtns = document.querySelectorAll(".star-btn");
+    starBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedRating = Number(btn.dataset.value);
+        document.getElementById("ratingLabel").textContent = ratingLabels[selectedRating];
+        starBtns.forEach(s => {
+          const active = Number(s.dataset.value) <= selectedRating;
+          s.classList.toggle("text-amber-400", active);
+          s.classList.toggle("text-stone-600", !active);
+        });
+      });
+    });
+
+    document.getElementById("btnPublishDemo").addEventListener("click", () => {
+      if (!selectedRating) {
+        showToast("Selecione de 1 a 5 estrelas primeiro.", "error");
+        return;
+      }
+      const name = document.getElementById("reviewName").value.trim() || "Cliente VIP";
+      const comment = document.getElementById("reviewComment").value.trim() || "Ótima experiência no VIP CAFE Nacala!";
+      const list = document.getElementById("reviewsList");
+
+      const card = document.createElement("div");
+      card.className = "p-3.5 rounded-xl bg-vip-dark border border-vip-gold/50 animate-fade-in";
+      card.innerHTML = `
+        <div class="flex items-center justify-between text-xs mb-1">
+          <strong class="text-white">${escapeHTML(name)} <span class="text-[10px] text-vip-gold font-normal">(Novo)</span></strong>
+          <span class="text-amber-400">${"★".repeat(selectedRating)}${"☆".repeat(5 - selectedRating)}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-300">${escapeHTML(comment)}</p>
+      `;
+      list.prepend(card);
+      document.getElementById("reviewComment").value = "";
+      showToast("Avaliação publicada na demonstração!");
+    });
+
+    document.getElementById("btnSendReviewWa").addEventListener("click", () => {
+      if (!selectedRating) {
+        showToast("Selecione de 1 a 5 estrelas antes de enviar.", "error");
+        return;
+      }
+      const name = document.getElementById("reviewName").value.trim() || "Cliente";
+      const comment = document.getElementById("reviewComment").value.trim() || "(Sem comentário adicional)";
+
+      const msg =
+        `*AVALIAÇÃO DE CLIENTE — VIP CAFE NACALA*\n\n` +
+        `• *Cliente:* ${name}\n` +
+        `• *Classificação:* ${selectedRating}/5 estrelas\n` +
+        `• *Comentário:* ${comment}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // =========================================================================
+    // EVENTOS DE PESQUISA E INICIALIZAÇÃO
+    // =========================================================================
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      activeCategory = "Todos";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      renderTabs();
+      renderMenu();
+    });
+
+    // Definir data mínima de reserva como hoje
+    const todayStr = new Date().toISOString().split("T")[0];
+    const dateInput = document.getElementById("resDate");
+    dateInput.min = todayStr;
+    dateInput.value = todayStr;
+
+    // Inicializar UI
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
